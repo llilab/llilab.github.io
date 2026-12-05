@@ -116,11 +116,21 @@ header{
   border-top:1px solid rgba(255,255,255,.18);max-width:700px;line-height:1.7}
 .mast-meta a{color:var(--accent-lite)}
 
-/* 서브페이지에서는 히어로를 접고 띠만 남긴다 — 사진은 Home 의 몫이다 */
-header:not([data-page="home"]) .mast-hero{display:none}
+/* 서브페이지 — 사진은 Home 의 몫이라 흐려 두되, 제목은 같은 어두운 띠 위에
+   올린다. app-b.js 가 본문의 .subpage-header 를 여기로 옮겨 온다. */
 header:not([data-page="home"]) .mast-bg{opacity:.4}
 header:not([data-page="home"]) .mast-scrim-top{
   background:linear-gradient(180deg,rgba(var(--scrim),.92) 0,rgba(var(--scrim),.86) 100%)}
+header:not([data-page="home"]) .mast-hero .mast-inner{padding-top:26px;padding-bottom:32px}
+/* 흰 바탕을 전제로 한 style.css 의 색과 아래 구분선을 되돌린다 —
+   띠의 끝 자체가 이미 본문과의 경계다 */
+.mast .subpage-header{margin:0;padding:0;border:0}
+.mast .subpage-header h2{color:#fff;font-size:34px;letter-spacing:-.028em;margin-bottom:.45rem}
+.mast .subpage-header p{color:rgba(255,255,255,.78);font-size:15px;line-height:1.65;max-width:700px}
+.mast .subpage-header a{color:var(--accent-lite)}
+/* 제목이 띠로 올라갔으니 style.css 의 .subpage{padding:2.5rem 0 4rem} 윗여백은
+   .page 의 2.4rem 위에 겹쳐 78px 이 된다. 위쪽만 걷어내 Home 과 같은 간격으로. */
+.subpage{padding-top:0}
 
 /* ═══════════════ Home ═══════════════ */
 .page{padding-top:2.4rem}

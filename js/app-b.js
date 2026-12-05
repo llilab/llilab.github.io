@@ -162,14 +162,26 @@ function mastHeroHTML() {
 // 페이지마다 히어로를 다시 그린다 — 언어를 바꾸면 setLang 이 showPage 를
 // 부르므로, showPage 를 감싸는 것만으로 헤더 번역까지 따라온다
 function paintMasthead(pageName) {
-  const hero = document.querySelector('.mast-hero .mast-inner');
-  if (hero) {
-    hero.innerHTML = mastHeroHTML();
-    // Home 일 때만 찍는다 — 서브페이지에서는 히어로가 접혀 있어 보이지 않는다
-    startTypewriter(hero, (pageName || 'home') === 'home');
-  }
+  const page   = pageName || 'home';
   const header = document.querySelector('header');
-  if (header) header.dataset.page = pageName || 'home';
+  if (header) header.dataset.page = page;
+
+  const hero = document.querySelector('.mast-hero .mast-inner');
+  if (!hero) return;
+
+  if (page === 'home') {
+    hero.innerHTML = mastHeroHTML();
+    startTypewriter(hero, true);
+    return;
+  }
+
+  // 서브페이지 — 본문 맨 위의 제목 블록을 띠 안으로 옮겨 온다. 복사가 아니라
+  // 이동이라 문구는 app.js 한 곳에만 남고, showPage 가 페이지를 매번 다시
+  // 그리므로 EN/KOR 전환도 그대로 따라온다.
+  clearTimeout(__twTimer);          // Home 에서 찍던 중이었다면 멈춘다
+  hero.innerHTML = '';
+  const head = document.querySelector('#page-container .subpage-header');
+  if (head) hero.appendChild(head);
 }
 
 // showPage 를 감싸 히어로 다시 그리기와 '지금 어느 페이지인지'를 붙인다.
