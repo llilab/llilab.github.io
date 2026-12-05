@@ -100,7 +100,7 @@ const MEMBERS = [
     role: 'Research Intern',
     incoming: { degree: 'M.S.', start: 'Spring 2027' },
     group: 'grad',
-    photo: 'images/members/placeholder.svg',   // replace with images/members/sihyeon_kim.jpg when available
+    photo: 'images/members/sihyeon_kim.jpg',
     email: '',
     github: '',
     homepage: '',
