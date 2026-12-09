@@ -582,9 +582,9 @@ function renderMembers() {
     if (m.homepage) links.push(`<a href="${m.homepage}" target="_blank" title="Homepage">Homepage</a>`);
     const linksHTML = links.length ? `<div class="member-links">${links.join('')}</div>` : '';
 
-    const interestsHTML = (m.interests && m.interests.length)
-      ? `<div class="member-interests">${m.interests.map(i => `<span class="member-interest">${i}</span>`).join('')}</div>`
-      : '';
+    // Interest tags are parked: most students have none yet, so the few that
+    // did made the grid look uneven. The `interests` data stays in
+    // data/members.js, ready for when every card can carry them.
 
     return `
       <div class="member-card fade-in">
@@ -592,7 +592,6 @@ function renderMembers() {
         <div class="member-name">${m.name}</div>
         <div class="member-role">${L(m.role, ROLE_KO[m.role])}</div>
         ${m.incoming ? `<div class="member-incoming">Incoming ${m.incoming.degree} (${m.incoming.start})</div>` : ''}
-        ${interestsHTML}
         ${emailHTML}
         ${linksHTML}
       </div>
