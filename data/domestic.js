@@ -19,6 +19,9 @@
  *               The short badge ('HCLT 2026') is derived from it.
  *    year     — Publication year (number)
  *    type     — "conf" | "journal"
+ *    award    — (optional) Prize this paper won, e.g. 'Outstanding Research Presentation Award'.
+ *               `award_ko` is the Korean label. Shown as a badge next to the
+ *               venue tag; leave both out when there is no prize.
  *    links    — Array of { label, url }
  *    tags     — Array of keyword hashtags
  * ═══════════════════════════════════════════════════
@@ -50,6 +53,8 @@ const DOMESTIC_PUBLICATIONS = [
     venue: 'Annual Conference on Human and Language Technology (HCLT), 2026',
     year: 2026,
     type: 'conf',
+    award: 'Outstanding Research Presentation Award',
+    award_ko: '우수논문 발표상',
     links: [],
     tags: ['Block-Coordinate Training', 'Fine-Tuning', 'Sensitivity'],
   },

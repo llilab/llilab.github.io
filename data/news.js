@@ -18,6 +18,14 @@
  */
 const NEWS = [
   {
+    date: 'Dec 2026',
+    content: 'Eunyeong Cho received the <strong>Outstanding Research Presentation Award</strong> at <strong>HCLT 2026</strong>. Congratulations!',
+    content_ko: '조은영 학생이 <strong>HCLT 2026</strong>에서 <strong>우수논문 발표상</strong>을 수상했습니다. 축하합니다!',
+    image: 'images/news/hclt.png',
+    imageAlt: '언어공학연구회 SigHclt',
+    highlight: false,
+  },
+  {
     date: 'Nov 2026',
     content: 'Our lab has been selected for the <strong>R&amp;D Innovation Program</strong> of the KISTI National Supercomputing Center, providing GPU compute for our research (<strong>70,000 GH200 GPU hours</strong>).',
     content_ko: '<strong>KISTI 국가슈퍼컴퓨팅센터 R&amp;D혁신 프로그램</strong>에 선정되어 연구용 GPU 자원(<strong>GH200 70,000시간</strong>)을 지원받게 되었습니다.',
