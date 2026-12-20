@@ -371,11 +371,15 @@ function renderPubEntry(p, { domestic = false } = {}) {
     ? `<img src="${p.image}" alt="" loading="lazy"
            onerror="this.parentElement.classList.add('is-empty');this.remove();">`
     : '';
+  // 수상은 논문에 영구히 붙는 사실이라 News 가 아니라 논문 옆에 둔다
+  const awardHTML = p.award
+    ? `<span class="pub-award">${L(p.award, p.award_ko || p.award)}</span>`
+    : '';
   return `
       <div class="pub-entry${domestic ? ' no-figure' : ''}">
         ${domestic ? '' : `<div class="pub-figure${p.image ? '' : ' is-empty'}">${figHTML}</div>`}
         <div class="pub-body">
-          <span class="recent-tag ${venueTagClass(p.venue, p.type)}">${shortVenue(p.venue, p.year, p.type)}</span>
+          <span class="recent-tag ${venueTagClass(p.venue, p.type)}">${shortVenue(p.venue, p.year, p.type)}</span>${awardHTML}
           <h4>${p.title}</h4>
           <div class="pub-authors">${domestic ? highlightLab(p.authors) : highlightPI(p.authors)}</div>
           <div class="pub-venue-line"><em>${p.venue}</em></div>

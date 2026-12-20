@@ -208,6 +208,14 @@ header {
   letter-spacing: 0.05em; padding: 0.15rem 0.55rem; border-radius: 3px;
   margin-bottom: 0.3rem;
 }
+/* Award badge — sits beside the venue tag. Amber so it reads as a prize
+   without competing with the venue colours or the coral accent. */
+.pub-award {
+  display: inline-block; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.02em; padding: 0.15rem 0.55rem; border-radius: 3px;
+  margin-bottom: 0.3rem; margin-left: 0.35rem;
+  background: #fcefd9; color: #8a5a12;
+}
 /* Per-venue tag colors */
 .tag-conf     { background: var(--blue-pale); color: var(--blue); }
 .tag-journal  { background: var(--red-pale); color: var(--red); }
