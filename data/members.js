@@ -55,8 +55,7 @@ const MEMBERS = [
   {
     name: 'Chaeyoung Seo',
     name_ko: '서채영',
-    role: 'Research Intern',
-    incoming: { degree: 'M.S.', start: 'Spring 2027' },
+    role: 'M.S. Student',
     group: 'grad',
     photo: 'images/members/chaeyoung_seo.jpg',
     email: 'a9nes@hufs.ac.kr',
@@ -97,8 +96,7 @@ const MEMBERS = [
   {
     name: 'Sihyeon Kim',
     name_ko: '김시현',
-    role: 'Research Intern',
-    incoming: { degree: 'M.S.', start: 'Spring 2027' },
+    role: 'M.S. Student',
     group: 'grad',
     photo: 'images/members/sihyeon_kim.jpg',
     email: '',
