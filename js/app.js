@@ -275,64 +275,34 @@ function toggleOlderNews(btn) {
 }
 
 function renderResearch() {
-  const byTitle = {};
-  PUBLICATIONS.forEach(p => { byTitle[p.title] = p; });
-
-  const highlightsLabel = L('Representative Work', '대표 연구');
-
-  const items = RESEARCH.map((r, i) => {
-    // Highlights are named by title in data/research.js; the figure, venue
-    // and authors come from data/publications.js, so nothing is repeated.
-    const picks = (r.highlights || [])
-      .map(h => ({ ...h, pub: byTitle[h.title] }))
-      .filter(h => h.pub);
-
-    const highlightsHTML = picks.length ? `
-      <div class="research-highlights">
-        <div class="research-section-label">${highlightsLabel}</div>
-        ${picks.map(h => {
-          const p = h.pub;
-          const figHTML = p.image
-            ? `<img src="${p.image}" alt="Figure from ${p.title}" loading="lazy"
-                   onerror="this.parentElement.classList.add('is-empty');this.remove();">`
-            : '';
-          const titleHTML = p.links && p.links.length
-            ? `<a href="${p.links[0].url}">${p.title}</a>`
-            : p.title;
-          return `
-          <article class="research-highlight">
-            <div class="research-highlight-fig${p.image ? '' : ' is-empty'}">${figHTML}</div>
-            <div class="research-highlight-body">
-              <span class="recent-tag ${venueTagClass(p.venue, p.type)}">${shortVenue(p.venue, p.year, p.type)}</span>
-              <h4>${titleHTML}</h4>
-              <p class="research-highlight-note">${L(h.note, h.note_ko)}</p>
-              <div class="research-highlight-authors">${highlightPI(p.authors)}</div>
-            </div>
-          </article>`;
-        }).join('')}
-      </div>
-    ` : '';
-
-    return `
+  const items = RESEARCH.map((r, i) => `
       <section class="research-item fade-in">
         <div class="research-item-num">0${i + 1}</div>
         <h3>${r.title}</h3>
         <div class="research-item-head">
-          <p>${L(r.description, r.description_ko)}</p>
-          ${r.illustration ? `<img class="research-illus" src="${r.illustration}" alt=""
-                 loading="lazy" onerror="this.remove();">` : ''}
+          <div class="research-item-text">
+            <p>${L(r.description, r.description_ko)}</p>
+            ${r.keywords && r.keywords.length ? `
+            <div class="research-topics">
+              <div class="research-section-label">${L('Topics', '주요 주제')}</div>
+              <ul>${r.keywords.map(k => `<li>${k}</li>`).join('')}</ul>
+            </div>` : ''}
+          </div>
+          ${r.figure ? `
+          <figure class="research-fig">
+            <img src="${r.figure}" alt="" loading="lazy" onerror="this.parentElement.remove();">
+            ${r.caption ? `<figcaption>${L(r.caption, r.caption_ko || r.caption)}</figcaption>` : ''}
+          </figure>` : ''}
         </div>
-        ${highlightsHTML}
       </section>
-    `;
-  }).join('');
+    `).join('');
 
   return `
     <div class="subpage">
       <div class="subpage-header">
         <h2>Research</h2>
-        <p>${L('Our research spans AI for Science, Efficient AI, and Reliable & Robust AI. Each area below opens with the papers that best represent where the work stands now.',
-              '우리 연구는 과학을 위한 AI, 효율적 AI, 신뢰할 수 있는 AI를 아우릅니다. 각 분야마다 현재 연구를 가장 잘 보여주는 대표 논문을 함께 소개합니다.')}</p>
+        <p>${L('Our research spans AI for Science, Efficient AI, Reliable & Robust AI, AI Safety, and Language Agents.',
+              '우리 연구는 과학을 위한 AI, 효율적 AI, 신뢰할 수 있는 AI, AI 안전성, 언어 에이전트를 아우릅니다.')}</p>
       </div>
       <div class="research-items">${items}</div>
       <a href="#publications" class="view-all" onclick="showPage('publications');return false;">${L('View all publications', '전체 논문 보기')}</a>
